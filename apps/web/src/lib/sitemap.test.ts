@@ -28,6 +28,20 @@ describe("public sitemap", () => {
     expect(paths).toContain("/en/about");
   });
 
+  test("publishes both localized privacy and terms routes", async () => {
+    vi.stubEnv("PUBLIC_RELEASE", "true");
+    vi.resetModules();
+    const { default: sitemap } = await import("../../app/sitemap");
+    const entries = sitemap();
+    for (const route of ["/privacy", "/en/privacy", "/terms", "/en/terms"]) {
+      const item = entries.find((entry) => new URL(entry.url).pathname === route);
+      expect(item).toBeDefined();
+      const ru = route.replace(/^\/en/, "");
+      expect(item?.alternates?.languages?.ru).toBe("https://webdiag.ru" + ru);
+      expect(item?.alternates?.languages?.en).toBe("https://webdiag.ru/en" + ru);
+    }
+  });
+
   test("does not publish retired blog routes", async () => {
     vi.stubEnv("PUBLIC_RELEASE", "true");
     vi.resetModules();

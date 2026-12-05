@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/contacts", "/en/contacts", 0.5, 0.45],
     ["/about", "/en/about", 0.6, 0.5],
     ["/privacy", "/en/privacy", 0.35, 0.3],
+    ["/terms", "/en/terms", 0.35, 0.3],
   ] as const;
 
   const values: MetadataRoute.Sitemap = pagePairs.flatMap(([ruPath, enPath, ruPriority, enPriority]) => [

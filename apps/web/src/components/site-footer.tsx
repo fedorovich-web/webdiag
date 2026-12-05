@@ -21,6 +21,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         knowledge: "Руководства",
         home: "О проекте",
         privacy: "Политика конфиденциальности",
+        terms: "Условия использования",
         contacts: "Контакты",
         copyright: "© 2026 WebDiag. Все права защищены.",
       }
@@ -37,6 +38,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         knowledge: "Guides",
         home: "About WebDiag",
         privacy: "Privacy policy",
+        terms: "Terms of Service",
         contacts: "Contact",
         copyright: "© 2026 WebDiag. All rights reserved.",
       };
@@ -66,6 +68,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <strong>{text.company}</strong>
           <Link prefetch={false} href={`${prefix}/about`}>{text.home}</Link>
           <Link prefetch={false} href={`${prefix}/contacts`}>{text.contacts}</Link>
+          <Link prefetch={false} href={`${prefix}/privacy`}>{text.privacy}</Link>
+          <Link prefetch={false} href={`${prefix}/terms`}>{text.terms}</Link>
         </div>
 
         <div className="footer-column">
@@ -75,7 +79,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       </div>
       <div className="shell footer-bottom">
         <span>{text.copyright}</span>
-        <Link className="footer-privacy-link" prefetch={false} href={`${prefix}/privacy`}>{text.privacy}</Link>
       </div>
     </footer>
   );

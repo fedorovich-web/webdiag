@@ -48,7 +48,8 @@ export function AccountAuthForm({ locale, mode, returnTo, oauthError }: AccountA
         pending: register ? "Создаём аккаунт…" : "Входим…",
         alternate: register ? "Уже есть аккаунт?" : "Нет аккаунта?",
         alternateAction: register ? "Войти" : "Зарегистрироваться",
-        privacy: "Создавая аккаунт, вы соглашаетесь с обработкой данных согласно политике конфиденциальности.",
+        privacy: "Создавая аккаунт, вы принимаете условия использования. Порядок обработки данных описан в политике конфиденциальности.",
+        termsLink: "Условия использования",
         privacyLink: "Политика конфиденциальности",
         bonusPill: "🎁 10 бесплатных AI-кредитов в подарок при регистрации",
       }
@@ -69,7 +70,8 @@ export function AccountAuthForm({ locale, mode, returnTo, oauthError }: AccountA
         pending: register ? "Creating account…" : "Signing in…",
         alternate: register ? "Already have an account?" : "Need an account?",
         alternateAction: register ? "Sign in" : "Register",
-        privacy: "By creating an account, you agree to data processing under the privacy policy.",
+        privacy: "By creating an account, you accept the terms of service. Data processing is described in the privacy policy.",
+        termsLink: "Terms of Service",
         privacyLink: "Privacy policy",
         bonusPill: "🎁 10 free AI starter credits included upon signup",
       };
@@ -221,6 +223,8 @@ export function AccountAuthForm({ locale, mode, returnTo, oauthError }: AccountA
         <p className="wd-auth-privacy">
           {text.privacy}{" "}
           <Link href={ru ? "/privacy" : "/en/privacy"}>{text.privacyLink}</Link>
+          {" · "}
+          <Link href={ru ? "/terms" : "/en/terms"}>{text.termsLink}</Link>
         </p>
       )}
     </section>

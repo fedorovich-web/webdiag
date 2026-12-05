@@ -18,6 +18,7 @@ const localizedPublicPairs = [
   ["/monitoring", "/en/monitoring"],
   ["/pricing", "/en/pricing"],
   ["/privacy", "/en/privacy"],
+  ["/terms", "/en/terms"],
 ] as const;
 
 test.describe("rendered SEO metadata", () => {
