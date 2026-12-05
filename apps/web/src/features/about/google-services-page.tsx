@@ -4,9 +4,12 @@ export function GoogleServicesPage({ locale }: { locale: "ru" | "en" }) {
   return (
     <main className="shell page-main wd-internal-page wd-legal-page">
       <header className="page-heading wd-internal-hero">
+        <img src="/favicon-96x96.png" width={64} height={64} alt="WebDiag" />
         <h1>WebDiag</h1>
         <p>{ru ? "Диагностика сайтов, SEO-аудит и мониторинг" : "Website diagnostics, SEO audits and monitoring"}</p>
         <p>{ru ? "WebDiag — независимый сервис для проверки технического состояния сайтов, скорости загрузки и SEO. Результаты проверок помогают выявлять ошибки и планировать улучшения. Информация о сервисе и каталог инструментов доступны без регистрации." : "WebDiag is an independent service for checking website health, loading performance and SEO. Audit results help identify technical issues and prioritize improvements. Product information and the tool catalog are publicly available without an account."}</p>
+        <p>{ru ? "WebDiag не является продуктом Google, не аффилирован с Google и не заявляет о поддержке или одобрении со стороны Google." : "WebDiag is not a Google product, is not affiliated with Google and does not claim Google endorsement."}</p>
+        <p><a href={base + "/privacy"}>{ru ? "Политика конфиденциальности" : "Privacy Policy"}</a>{" · "}<a href={base + "/terms"}>{ru ? "Условия использования" : "Terms of Service"}</a></p>
       </header>
       <section id="google-api" className="wd-internal-grid wd-legal-grid" aria-label={ru ? "Интеграции и данные Google" : "Google integrations and data"}>
         <article>
@@ -19,6 +22,7 @@ export function GoogleServicesPage({ locale }: { locale: "ru" | "en" }) {
         </article>
         <article>
           <h2>{ru ? "Использование и защита данных" : "Data use and protection"}</h2>
+          <p>{ru ? "Запрашиваемое разрешение Google Ads API: " : "Requested Google Ads API permission: "}<code style={{ overflowWrap: "anywhere" }}>https://www.googleapis.com/auth/adwords</code>. {ru ? "Оно требуется для авторизации будущих запросов Keyword Planning от имени оператора, а не для входа пользователей." : "It is required to authorize future Keyword Planning requests on behalf of the operator, not to sign users in."}</p>
           <p>{ru ? "Данные диагностики используются для предоставления результатов проверок. Google API не используются для создания или обработки интимных изображений без согласия (AI NCII). Передача данных Google Ads API и пользовательских данных Google AI-провайдерам для обучения универсальных моделей не предусмотрена. Подробности обработки, хранения, удаления и ограничения использования (Limited Use) приведены в политике конфиденциальности." : "Diagnostic data is used to provide audit results. Google APIs are not used to create or process AI-generated non-consensual intimate imagery (AI NCII). Google Ads API data and Google user data are not intended for transfer to AI providers for generalized model training. The privacy policy explains data processing, retention, deletion and Limited Use restrictions."}</p>
         </article>
         <article>

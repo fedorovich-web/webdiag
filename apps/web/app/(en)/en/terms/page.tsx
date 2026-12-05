@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "../../../../src/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = pageMetadata({
   locale: "en",
   title: "Terms of Service",

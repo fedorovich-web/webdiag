@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { GoogleServicesPage } from "../../../../src/features/about/google-services-page";
 import { pageMetadata } from "../../../../src/lib/seo";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata({
   locale: "en",
   title: "WebDiag — website diagnostics and Google services",

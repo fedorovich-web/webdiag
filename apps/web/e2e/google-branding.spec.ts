@@ -15,6 +15,7 @@ for (const locale of ["ru", "en"] as const) {
     expect(new URL(page.url()).pathname).toBe(`${prefix}/google-services`);
     const disclosure = await page.goto(`${prefix}/google-services`);
     expect(disclosure?.status()).toBe(200);
+    expect(disclosure?.headers()["cache-control"]).toContain("no-store");
     expect(disclosure?.request().redirectedFrom()).toBeNull();
     await expect(page.locator("h1")).toHaveText("WebDiag");
     await expect(page.locator("#google-api")).toContainText("Google PageSpeed Insights API");
@@ -22,16 +23,19 @@ for (const locale of ["ru", "en"] as const) {
     await expect(page.locator("#google-api")).toContainText("AI NCII");
     await page.setViewportSize({ width: 375, height: 812 });
     await expect(page.locator("#google-api")).toBeVisible();
-    await expect(page.locator(`a[href="https://webdiag.ru${prefix}/privacy"]`)).toBeVisible();
-    await expect(page.locator(`a[href="https://webdiag.ru${prefix}/terms"]`)).toBeVisible();
+    await expect(page.locator(`main header a[href="https://webdiag.ru${prefix}/privacy"]`)).toBeVisible();
+    await expect(page.locator(`main header a[href="https://webdiag.ru${prefix}/terms"]`)).toBeVisible();
     const privacy = await page.goto(`${prefix}/privacy`);
     expect(privacy?.status()).toBe(200);
+    expect(privacy?.headers()["cache-control"]).toContain("no-store");
     const google = page.locator("#privacy-google");
     await expect(google).toContainText("GenerateKeywordHistoricalMetrics");
     await expect(google).toContainText("Limited Use");
+    await expect(google).toContainText("https://www.googleapis.com/auth/adwords");
     await expect(google).toContainText("AI NCII");
     const terms = await page.goto(`${prefix}/terms`);
     expect(terms?.status()).toBe(200);
+    expect(terms?.headers()["cache-control"]).toContain("no-store");
     await expect(page.locator("main")).toContainText("AI NCII");
   });
 }

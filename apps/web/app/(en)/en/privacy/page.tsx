@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "../../../../src/lib/seo";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
   locale: "en",
@@ -59,6 +59,8 @@ export default function Page() {
         <article id="privacy-google">
           <h2>6. Google APIs and Google data</h2>
           <p>The current public WebDiag service does not request Google user OAuth permissions or access a visitor’s Google profile, Gmail, Drive, contacts, Search Console or Google Ads account. Google sign-in is not offered. The active and planned integrations are described separately below.</p>
+          <h3>Google User Data</h3>
+          <p>The planned Google Ads API integration requires the OAuth 2.0 scope <code>https://www.googleapis.com/auth/adwords</code> to authorize Keyword Planning requests using the operator’s authorized advertising account. The scope enables broader Google Ads API access than keyword research alone; WebDiag does not intend to use it to modify advertising campaigns, bids or budgets. It is not intended for visitor sign-in or collection of visitors’ account data. The public integration has not launched.</p>
           <h3>Google PageSpeed Insights</h3>
           <p>For performance diagnostics, WebDiag may send the analyzed page URL to Google and receive metrics and recommendations. This check does not require connecting a personal Google Account. Diagnostic metrics may be saved with an audit and displayed in reports according to access settings. Do not submit URLs containing passwords, tokens or private parameters.</p>
           <p>For a PageSpeed Insights request, our server sends the target URL, mobile/desktop strategy, Lighthouse categories and WebDiag’s server API key. Google returns a diagnostic response, including available metrics, audit findings and recommendations. The request does not send the user’s password, payment data or OAuth token. URLs may contain query parameters; submit only public URLs without secrets. Check results may be saved in history and reports when the selected feature supports this, subject to section 8 and the report’s sharing settings.</p>
@@ -71,6 +73,7 @@ export default function Page() {
           <p>WebDiag’s use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. The <a href="https://developers.google.com/terms">Google APIs Terms of Service</a>, <a href="https://developers.google.com/google-ads/api/docs/api-policy/terms">Google Ads API Terms</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a> also apply.</p>
           <p>WebDiag does not use Google APIs to create or process AI-generated non-consensual intimate imagery (AI NCII). The Terms of Service prohibit using AI tools for such content. Google integrations for website diagnostics and planned keyword research are separate from image-generation features.</p>
           <h3>Storage, revocation and deletion</h3>
+          <p>WebDiag does not currently store visitors’ Google OAuth tokens. Retention of saved PageSpeed Insights results depends on the need to provide audit history and reports; no fixed automatic deletion period for these results has been established. Send data deletion requests to support@webdiag.ru. For the future Google Ads API integration, data and credentials must not be retained beyond what is necessary for the permitted purpose; specific retention, deletion and backup procedures must be established and verified before launch. Revoking permission stops newly authorized requests but does not automatically erase previously saved results.</p>
           <p>Before enabling integration, access must be restricted, credentials securely stored server-side and tokens excluded from logs. Data must be retained only as necessary for the permitted purpose, subject to Google rules and applicable law. User-authorized Google access can be revoked at <a href="https://myaccount.google.com/connections">Google Account connections</a>; administrator-granted permissions must be removed at the relevant resource. Revocation does not automatically delete previously stored data. Send deletion requests to <a href="mailto:support@webdiag.ru">support@webdiag.ru</a>.</p>
         </article>
         <article>
