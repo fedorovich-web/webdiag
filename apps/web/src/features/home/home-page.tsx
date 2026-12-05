@@ -301,6 +301,24 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <section className="wd-section" id="google-api" aria-labelledby="google-api-title">
+        <div className="shell">
+          <div className="wd-section-intro">
+            <h2 id="google-api-title">{locale === "ru" ? "WebDiag и сервисы Google" : "WebDiag and Google services"}</h2>
+            <p>{locale === "ru"
+              ? "WebDiag — независимый сервис технической диагностики сайтов, SEO-аудита и мониторинга. Для оценки скорости и качества загрузки страниц используется Google PageSpeed Insights API: сервис передаёт адрес проверяемой страницы и параметры проверки, получает показатели производительности и рекомендации. Подключение личного аккаунта Google не требуется."
+              : "WebDiag is an independent website diagnostics, SEO audit and monitoring service. We use the Google PageSpeed Insights API to assess page performance: WebDiag sends the page URL and check settings to Google and receives performance metrics and recommendations. No personal Google Account connection is required."}</p>
+            <p>{locale === "ru"
+              ? "Google Ads API планируется для внутреннего исследования ключевых слов и агрегированных поисковых показателей в рамках разрешённого Google назначения. Подключение аккаунтов Google Ads пользователями и управление рекламой сейчас недоступны. Вход через Google не предоставляется."
+              : "Google Ads API access is planned for internal keyword research and aggregated search metrics, subject to Google's permitted use and approval. Users cannot currently connect Google Ads accounts or manage advertising in WebDiag. Google sign-in is not offered."}</p>
+            <p>{locale === "ru"
+              ? "Google API не используются для создания или обработки интимных изображений без согласия (AI NCII). Данные Google Ads API и пользовательские данные Google не предназначены для передачи AI-провайдерам или обучения универсальных AI-моделей."
+              : "Google APIs are not used to create or process AI-generated non-consensual intimate imagery (AI NCII). Google Ads API data and Google user data are not intended for transfer to AI providers or generalized AI model training."}</p>
+            <p><Link href={locale === "ru" ? "/privacy" : "/en/privacy"}>{locale === "ru" ? "Политика конфиденциальности" : "Privacy Policy"}</Link>{" · "}<Link href={locale === "ru" ? "/terms" : "/en/terms"}>{locale === "ru" ? "Условия использования" : "Terms of Service"}</Link>{" · "}<a href="mailto:support@webdiag.ru">support@webdiag.ru</a></p>
+          </div>
+        </div>
+      </section>
+
       <section className="wd-section wd-final-section">
         <div className="shell wd-final-panel">
           <div className="wd-final-copy"><h2>{t(homeContent.finalTitle)}</h2><p>{t(homeContent.finalDescription)}</p></div>

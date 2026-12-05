@@ -43,6 +43,7 @@ export default function Page() {
           <h2>4. Content, reports and AI</h2>
           <p>You retain your rights in your own material. You authorize processing to the extent necessary for the requested operation. Do not upload material you are not entitled to use.</p>
           <p>Diagnostic results reflect available data and check conditions. They do not guarantee complete detection, site security, indexing, search rankings or commercial outcomes. AI outputs may be inaccurate and require review. Check reports before sharing a public link; revocation does not erase copies already made.</p>
+        <p>Do not create, edit, distribute or request intimate imagery of real people without their consent, including AI NCII, or use the service for sexual exploitation, harassment or infringement of image rights. Report abuse to <a href="mailto:support@webdiag.ru">support@webdiag.ru</a>. Access may be restricted under section 8.</p>
         </article>
         <article>
           <h2>5. Google APIs and external services</h2>
