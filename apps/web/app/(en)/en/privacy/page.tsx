@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "../../../../src/lib/seo";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = pageMetadata({
   locale: "en",
   title: "Privacy policy",

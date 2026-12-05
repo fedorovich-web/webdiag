@@ -311,6 +311,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
               <div className="wd-about-support-email-pill">
                 <strong>support@webdiag.ru</strong>
               </div>
+              <p><Link href={ru ? "/google-services" : "/en/google-services"}>{ru ? "WebDiag и сервисы Google" : "WebDiag and Google services"}</Link></p>
               <Link href={contactHref} className="wd-about-contact-link">
                 <span>{t.contactBtn}</span>
                 <ArrowRight size={14} aria-hidden="true" />

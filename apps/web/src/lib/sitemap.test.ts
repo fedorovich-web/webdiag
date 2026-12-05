@@ -26,6 +26,8 @@ describe("public sitemap", () => {
 
     expect(paths).toContain("/about");
     expect(paths).toContain("/en/about");
+    expect(paths).toContain("/google-services");
+    expect(paths).toContain("/en/google-services");
   });
 
   test("publishes both localized privacy and terms routes", async () => {
